@@ -2,16 +2,23 @@
 
 ## Design
 
-- Add a boundary, abstraction, or configuration only when the requested behavior needs it.
-- Keep shared schemas, configuration, and business invariants canonical. Similar-looking code need not share an abstraction.
-- Keep ingestion, transformation, validation, orchestration, and I/O responsibilities distinct where their contracts differ.
-- Implementations of the same public contract must preserve equivalent semantics; verify allowed variation explicitly.
+- **KISS and YAGNI.** Choose the simplest design that meets current requirements. Add a boundary, abstraction, or configuration only when the requested behavior needs it.
+- **DRY.** Keep one authoritative owner for shared schemas, configuration, state, and business rules. Similar-looking code can stay separate when its responsibilities differ.
+- Define how derived and cached state is computed, kept current, and invalidated.
 - Do not hide a required initialization or invariant failure behind an optional lookup/default. Getters, lazy access, and compatibility fallbacks are valid when their contract calls for them.
-- Reuse the authoritative owner of state and business rules. Derived/cached state needs explicit derivation and lifecycle/invalidation; separate consumers need not share an abstraction merely because code looks similar.
-- Respect component contracts rather than reaching into another component's private state. A wrapper or extension point needs a concrete role, such as invariant protection, adaptation, or a supported variation.
+- Access other components through their public contracts.
+
+### SOLID
+
+- **Single Responsibility (SRP) and Separation of Concerns (SoC).** Give each component a cohesive responsibility. Keep ingestion, transformation, validation, orchestration, and I/O responsibilities distinct where their contracts differ.
+- **Open/Closed (OCP).** Use an existing extension point when it fits the required variation. Add a wrapper or extension point only for a concrete role such as invariant protection, adaptation, or a supported variation.
+- **Liskov Substitution (LSP).** Preserve equivalent semantics across implementations of the same public contract. Verify allowed variation explicitly.
+- **Interface Segregation (ISP).** Keep each interface focused on the operations its consumers need.
+- **Dependency Inversion (DIP).** When application logic needs to vary independently of infrastructure, make it depend on the contract it needs. Wire concrete dependencies at the entrypoint.
 
 ## Implementation
 
+- **Clean Code.** Use names that show intent and side effects. Prefer readable control flow. Document contracts and constraints that are hard to infer from the code.
 - Check existing patterns and equivalent modules before adding a file.
 - Edit source in place; no side-by-side final/enhanced copies.
 - Files over 200 lines signal a possible split, not an automatic failure. Split on meaningful boundaries.

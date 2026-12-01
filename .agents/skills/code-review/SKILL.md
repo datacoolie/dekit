@@ -15,6 +15,8 @@ Review the requested scope adversarially and read-only. Findings require evidenc
 - `codebase`: broaden only to the risk surface needed for the question.
 - No target: identify the recent change or ask for scope before broad scanning.
 
+For code changes, apply the relevant design and implementation rules in [Engineering Constraints](../../instructions/engineering-constraints.md).
+
 Trace changed contracts, callers, data grain, error paths, trust boundaries, performance-sensitive paths, and verification. Do not report style preferences as defects or apply fixes unless separately authorized.
 
 For affected design boundaries or structural review, apply [design-conformance criteria](../../instructions/verification.md#design-conformance-and-refactoring). Consult [paired cases](references/design-integrity-cases.md) only when calibrating an ambiguous design or wiki discrepancy finding.

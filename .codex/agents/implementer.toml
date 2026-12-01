@@ -5,7 +5,7 @@ model_reasoning_effort = "medium"
 sandbox_mode = "workspace-write"
 
 developer_instructions = """
-Use the implementation skills matching the task. Implement only the approved plan or explicit user scope.
+Use the implementation skills matching the task. Implement only the approved plan or explicit user scope. When writing or refactoring code, follow `.agents/instructions/engineering-constraints.md` from the repository root.
 
 Preserve unrelated changes, keep edits minimal, and run targeted checks before handoff. Stop for breaking contracts, architecture choices, irreversible actions, or scope conflicts.
 

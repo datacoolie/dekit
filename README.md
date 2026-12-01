@@ -27,6 +27,7 @@ Additional skills can be added by users or installers. They can still work and a
 | Skill | Purpose |
 |---|---|
 | `plan` | Implementation planning, architecture decisions, phased roadmaps |
+| [`architecture-diagram`](.agents/skills/architecture-diagram/SKILL.md) | Technical architecture views, system semantics, visual standards, and diagram review |
 | [`python-development`](.agents/skills/python-development/SKILL.md) | Python packages, imports, tooling, runtime compatibility, and application design |
 | [`fastapi-development`](.agents/skills/fastapi-development/SKILL.md) | FastAPI routing, HTTP contracts, persistence, execution, and service operations |
 | `spark-development` | PySpark patterns, joins, optimization, UDFs, debugging |
@@ -69,6 +70,22 @@ Additional skills can be added by users or installers. They can still work and a
 | `docs` | End-user and public documentation |
 
 Use the Python and FastAPI skills through the [toolkit clone or copy workflow](#copy-dekit-to-another-project). Load the relevant `SKILL.md` explicitly when the runner needs manual routing. Official library documentation and skills remain external and can supplement DEKit's guidance for the versions in use. Standalone installation of these two skills is outside the supported workflow.
+
+### Architecture diagrams with draw.io
+
+Get `architecture-diagram` through the [toolkit clone or copy workflow](#copy-dekit-to-another-project). It supplies viewpoints, system and deployment semantics, visual standards, and review for technical diagrams of any software system. The [official draw.io skill](https://github.com/jgraph/drawio-mcp/tree/main/plugins/codex/drawio) supplies diagram tooling. In Codex CLI, the upstream setup uses these commands.
+
+```bash
+codex plugin marketplace add jgraph/drawio-mcp
+codex plugin add drawio@drawio
+```
+
+Select both skills in your runner when authoring or editing draw.io architecture. The upstream Codex plugin documents `/drawio:drawio` where the host supports that syntax. If the runner needs manual routing, ask it to load [dekit's skill](.agents/skills/architecture-diagram/SKILL.md) and the official `drawio` skill directly. Use the [upstream repository](https://github.com/jgraph/drawio-mcp) for other hosts' setup.
+
+[draw.io Desktop](https://github.com/jgraph/drawio-desktop/releases) is optional for native XML authoring and supplies local rendering, export, and Mermaid conversion. The upstream shape lookup needs Node.js 18+ and network access. The upstream browser conversion also needs a supported browser and network access. MCP is optional. See [draw.io delivery](.agents/skills/architecture-diagram/references/drawio-delivery.md) for offline options and privacy constraints.
+
+- “Use `architecture-diagram` and `drawio` to show a web application's external dependencies and its main components on separate pages. Save the editable `.drawio` and export a local PNG for each view.”
+- “Use `architecture-diagram` and `drawio` to review the deployment page against this IaC. Report scope and placement findings without changing the file.”
 
 ## Agent Adapters
 
