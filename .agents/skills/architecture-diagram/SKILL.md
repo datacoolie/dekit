@@ -5,7 +5,7 @@ description: "Create, revise, review, or standardize technical architecture diag
 
 # Architecture diagrams
 
-Use this skill when the request concerns a technical architecture artifact or its diagram standards. Route generic flowcharts and other non-architecture draw.io requests to the official `drawio` skill. Project and user sources determine system facts and approved design decisions. This skill defines architecture views, semantics, visual standards, and review criteria. The [official draw.io skill](https://github.com/jgraph/drawio-mcp/blob/main/plugins/codex/drawio/skills/drawio/SKILL.md) owns authoring, shape discovery, conversion, layout, repair, and export mechanics.
+Use this skill when the request concerns a technical architecture artifact or its diagram standards. Generic draw.io flowcharts use the official `drawio` skill alone. Project and user sources determine system facts and approved design decisions. This skill defines architecture views, semantics, visual standards, and review criteria.
 
 ## Establish the view
 
@@ -16,6 +16,8 @@ Use this skill when the request concerns a technical architecture artifact or it
 
 ## Author and verify
 
-For draw.io work, explicitly load the official `drawio` skill alongside this one. Follow [draw.io delivery](references/drawio-delivery.md) for selecting Mermaid conversion or native XML, privacy, fallback, and acceptance checks.
+Honor the requested representation and delivery format. For inline Mermaid, return Mermaid directly. Other explicit formats follow their own workflows. Load the official `drawio` skill when the task calls for draw.io authoring, conversion, editing, or export.
+
+In a combined workflow, the official skill owns authoring and tool mechanics. Apply the user's format and the project's handling requirements, then the [architecture delivery rules](references/drawio-delivery.md) for retention, viewer access, privacy, and sharing before using upstream defaults. Use the relevant acceptance checks for the chosen artifact.
 
 Report affected files and pages, material assumptions, checks actually performed, and any blocked checks.

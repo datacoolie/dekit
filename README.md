@@ -82,6 +82,8 @@ codex plugin add drawio@drawio
 
 Select both skills in your runner when authoring or editing draw.io architecture. The upstream Codex plugin documents `/drawio:drawio` where the host supports that syntax. If the runner needs manual routing, ask it to load [dekit's skill](.agents/skills/architecture-diagram/SKILL.md) and the official `drawio` skill directly. Use the [upstream repository](https://github.com/jgraph/drawio-mcp) for other hosts' setup.
 
+For an inline Mermaid request, use `architecture-diagram` and return Mermaid directly. For external exports, prepare a separate copy with the approved pages and inspect the exported payload before sharing. See [external sharing](.agents/skills/architecture-diagram/references/drawio-delivery.md#external-sharing).
+
 [draw.io Desktop](https://github.com/jgraph/drawio-desktop/releases) is optional for native XML authoring and supplies local rendering, export, and Mermaid conversion. The upstream shape lookup needs Node.js 18+ and network access. The upstream browser conversion also needs a supported browser and network access. MCP is optional. See [draw.io delivery](.agents/skills/architecture-diagram/references/drawio-delivery.md) for offline options and privacy constraints.
 
 - “Use `architecture-diagram` and `drawio` to show a web application's external dependencies and its main components on separate pages. Save the editable `.drawio` and export a local PNG for each view.”
